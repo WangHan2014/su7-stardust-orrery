@@ -1,0 +1,20 @@
+{
+  "name": "su7-stardust-orbit",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "SU7 Stardust Orrery: a 5,470-point translucent aurora-glass contour sculpture, a white-cube gallery showroom with a rotating PBR turntable and light-iris transition, original generative Web Audio soundtrack with mute, and fullscreen toggle. Three.js + custom GLSL, single-file offline HTML.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4177",
+    "build:standalone": "vite build && node tools/build-standalone.mjs",
+    "inspect:model": "node tools/inspect-model.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "vite": "6.0.7"
+  }
+}

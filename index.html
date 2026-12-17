@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05050b" />
+    <meta
+      name="description"
+      content="SU7 · 星尘环影：以 5,470 颗透明星云玻璃轮廓光粒勾勒 SU7 车身与部件边缘，悬于极光、银河与香槟金轨道之上；切换展台模型，走进白色展厅与旋转展台。带有可静音的原创生成式背景音乐与全屏按钮。"
+    />
+    <title>SU7 · 星尘环影 | Stardust Orrery</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080913'/%3E%3Ccircle cx='32' cy='33' r='18' fill='none' stroke='%23e6bd7d' stroke-width='1.4'/%3E%3Cpath d='M32 10c2.2 12 8.4 19.4 22 22-13.6 2.6-19.8 10-22 22-2.2-12-8.4-19.4-22-22 13.6-2.6 19.8-10 22-22Z' fill='%23f3e5cf'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="stage" aria-label="可拖拽环视的 SU7 轮廓光粒子车与白色展厅旋转展台"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-orbit" aria-hidden="true"><span></span></div>
+          <div class="brand-copy">
+            <p class="eyebrow">XIAOMI SU7 <i></i> STARDUST ORRERY</p>
+            <h1><span>星尘环影</span><em>SU7</em></h1>
+            <p class="tagline">极光为幕，星尘成车。</p>
+          </div>
+        </div>
+
+        <nav class="theme-index" aria-label="色彩诗篇">
+          <p class="theme-caption">色彩诗篇 <span>· COLOR CHAPTERS</span></p>
+          <div class="theme-options" id="themeOptions" role="group" aria-label="切换色彩主题"></div>
+        </nav>
+        <div class="showroom-index" aria-hidden="true">
+          <p class="showroom-caption">展台模式 <span>· SHOWROOM 01</span></p>
+          <p class="showroom-title">白色展厅 <span>·</span> 旋转展台</p>
+          <p class="showroom-note">SU7 by s1657270997 · CC BY 4.0</p>
+        </div>
+      </header>
+
+      <section class="bottom-stack" aria-label="展签与环视控制">
+        <div class="legend-block">
+          <p class="legend-kicker" id="legendKicker"><i></i> 八种星尘 <span>·</span> 一束流光</p>
+          <div class="material-key" id="materialKey" aria-label="部件配色图例"></div>
+        </div>
+
+        <div class="bottom-rail">
+          <div class="rail-group mode-group">
+            <span class="rail-label">展示形态</span>
+            <div class="segmented mode-segmented" id="modeOptions" role="group" aria-label="切换粒子效果与展台模型">
+              <button type="button" data-mode="particles" class="is-active" aria-pressed="true" title="以会发光的星尘粒子呈现 SU7"><span>粒子效果</span></button>
+              <button type="button" data-mode="showcase" aria-pressed="false" title="进入白色展厅，近距离查看旋转展台上的公开 PBR 模型"><span>展台模型</span></button>
+            </div>
+          </div>
+          <span class="rail-divider" aria-hidden="true"></span>
+          <div class="rail-actions">
+            <button type="button" class="action-button auto-button is-on" id="autoButton" aria-pressed="true" title="自动环视 / 暂停环视（空格）">
+              <span class="auto-state" id="autoState" aria-hidden="true"><span class="pulse-dot"></span></span>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6M15 6.2v11.6" /></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8 18 12l-9.5 6.2V5.8Z" /></svg>
+              <span id="autoButtonLabel">暂停环视</span>
+              <span class="sr-only" id="autoLabel">自动环视</span>
+            </button>
+            <button type="button" class="action-button" id="replayButton" title="重播星尘汇聚（R）">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2 .5 3.5 2.1 4.1 4.4M19.5 5.2v3.6h-3.6M20.2 12a8.2 8.2 0 1 1-2.4-5.8M12 8v4.3l2.8 1.7" /></svg>
+              <span>重播星尘</span>
+            </button>
+            <button type="button" class="action-button" id="resetButton" title="回到初始视角（Home）">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 5v4h4M12 8.3V12l2.6 1.5" /></svg>
+              <span>归位</span>
+            </button>
+            <button type="button" class="action-button fullscreen-button" id="fullscreenButton" aria-pressed="false" aria-keyshortcuts="F" title="进入全屏（F）">
+              <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15" /></svg>
+              <svg class="icon-compress" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5V9H4.5M15 4.5V9h4.5M9 19.5V15H4.5M15 19.5V15h4.5" /></svg>
+              <span id="fullscreenButtonLabel">全屏</span>
+            </button>
+            <button type="button" class="action-button audio-button" id="audioButton" data-audio-state="pending" aria-pressed="false" aria-keyshortcuts="N" title="点击开启背景音乐（N）">
+              <svg class="icon-audio icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.5l4.5 3.9V5.7L7.5 9.6H4Z" /><path d="M15.4 9.1a4.3 4.3 0 0 1 0 5.8M18.1 6.6a8 8 0 0 1 0 10.8" /></svg>
+              <svg class="icon-audio icon-music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 17.7V6.8l9-2v10.7" /><circle cx="6.7" cy="17.7" r="2.5" /><circle cx="15.7" cy="15.5" r="2.5" /></svg>
+              <svg class="icon-audio icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.5l4.5 3.9V5.7L7.5 9.6H4Z" /><path d="m15.8 9.8 5 4.8M20.8 9.8l-5 4.8" /></svg>
+              <span id="audioButtonLabel">开启音乐</span>
+            </button>
+            <button type="button" class="action-button" id="hudButton" title="隐藏界面，静赏画面（H）">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12s3.1-5.4 8.4-5.4S20.4 12 20.4 12s-3.1 5.4-8.4 5.4S3.6 12 3.6 12Zm8.4 2.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Z" /></svg>
+              <span>静赏</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="interaction-hint">
+          拖拽环视 <b>·</b> 滚轮远近 <b>·</b> 双击归位 <b>·</b> <kbd>M</kbd> 粒子/展台 <b>·</b> <kbd>1</kbd>–<kbd>3</kbd> 换幕 <b>·</b> <kbd>F</kbd> 全屏 <b>·</b> <kbd>N</kbd> 配乐 <b>·</b> <kbd>H</kbd> 静赏
+        </p>
+      </section>
+
+      <button type="button" class="hud-restore" id="hudRestore" aria-label="显示展签界面">
+        <span class="restore-star">✦</span> 显示展签 <kbd>H</kbd>
+      </button>
+
+      <aside class="debug-telemetry" id="debugTelemetry" aria-label="调试遥测">
+        <span>STARDUST DEBUG</span>
+        <b><em id="particleCount">--</em> 粒子</b>
+        <b><em id="yawReadout">324°</em> 方位</b>
+        <b><em id="fpsReadout">--</em> FPS</b>
+        <b class="coordinate-value">5,470 点</b>
+      </aside>
+
+      <div class="loading-screen" id="loadingScreen">
+        <div class="loader-sigil" aria-hidden="true">
+          <span class="loader-orbit orbit-one"></span>
+          <span class="loader-orbit orbit-two"></span>
+          <span class="loader-comet"></span>
+          <span class="loader-star">✦</span>
+        </div>
+        <p class="eyebrow">SU7 <i></i> STARDUST ORRERY</p>
+        <h2>正在为星尘描环</h2>
+        <div class="loader-track"><span id="loaderBar"></span></div>
+        <p class="loader-caption" id="loaderCaption">载入车身曲面与材质角色…</p>
+      </div>
+
+      <div class="fatal-error" id="fatalError" hidden>
+        <p class="eyebrow">RENDERER OFFLINE</p>
+        <h2>这台设备暂时点不亮星尘</h2>
+        <p id="fatalMessage">当前浏览器未能初始化 WebGL2。请使用较新的 Chrome / Edge，并检查硬件加速是否开启。</p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
