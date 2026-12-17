@@ -1,5 +1,9 @@
 # SU7 · 星尘环影 / STARDUST ORRERY
 
+**在线体验 · GitHub Pages：** [https://www.wanghan2.cn/su7-stardust-orrery/](https://www.wanghan2.cn/su7-stardust-orrery/)  
+**GitHub 仓库：** [WangHan2014/su7-stardust-orrery](https://github.com/WangHan2014/su7-stardust-orrery)  
+**在线离线单文件：** [SU7星尘环影.html](https://www.wanghan2.cn/su7-stardust-orrery/SU7%E6%98%9F%E5%B0%98%E7%8E%AF%E5%BD%B1.html)（右键另存后可完全离线双击运行）
+
 > **艺术版 v0.8 · 透明星云玻璃轮廓 / 白展厅双形态 / 原创 Generative 配乐 / 全屏**  
 > 不铺满表面，也不再用黑色实心剪影填满内部：默认由 **5,470 个发光粒子**沿车身、灯组、轮组与饰件真实边缘排成轮廓光，车体内部像透明星云玻璃，极光与银河直接透出；切到「展台模型」，光幕从车心向外展开，星夜让位给白色展厅，公开 PBR 模型停在带刻度的旋转展台上。新增原创 Web Audio 环境配乐（支持静音）与全屏/退出全屏按钮。  
 > 粉丝自制技术艺术原型，非小米官方发布物、非量产车机软件。模型来源与许可见 [模型署名说明](public/models/su7/NOTICE.md)。
@@ -74,6 +78,19 @@ pnpm build:standalone   # 重新生成工程上一级的 SU7星尘环影.html
 ```
 
 单文件 HTML 可独立分发。工程内 `dist/` 是多文件生产构建，需经 HTTP 服务访问，不能直接双击其中的 `index.html`。
+
+### GitHub Pages 自动部署
+
+仓库已启用 GitHub Pages（Source: GitHub Actions）。工作流 [.github/workflows/deploy.yml](.github/workflows/deploy.yml) 在每次推送到 `main` 或手动 `workflow_dispatch` 时：
+
+1. 用 Node 22 + pnpm 9 执行 `pnpm install --frozen-lockfile`；
+2. 执行 `pnpm build`，生成适配项目子路径的 `dist/`（Vite `base: './'`）；
+3. 将根目录的离线单文件 `SU7星尘环影.html` 复制进站点，作为可下载的完全离线版；
+4. 通过官方 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 发布静态产物。
+
+- **在线体验：** <https://www.wanghan2.cn/su7-stardust-orrery/>
+- **GitHub Pages 默认域名：** <https://wanghan2014.github.io/su7-stardust-orrery/>（会跳转到该账号已配置的自定义域名）
+- 发布不依赖本地预览进程；Pages 构建在 GitHub 托管 runner 中独立完成。最近一次部署运行见 [Actions](https://github.com/WangHan2014/su7-stardust-orrery/actions)。
 
 ## 操作方式
 
