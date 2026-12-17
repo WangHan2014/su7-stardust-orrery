@@ -2,7 +2,7 @@
 node_modules/
 .pnpm-store/
 
-# Vite build output (the portable single-file release is committed at repo root)
+# Vite build output (generated locally and by GitHub Actions)
 dist/
 dist-ssr/
 .vite/

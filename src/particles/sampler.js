@@ -11,9 +11,6 @@ import { DEFAULT_THEME, getTheme } from './themes.js';
 import { RNG } from './random.js';
 
 const ASSET_ROOT = new URL('models/su7/', document.baseURI).href;
-// The portable single-file build injects a geometry-only glTF (plus the one
-// wheel colour map it needs) as data URLs, so the page also works from file://.
-const EMBEDDED = typeof globalThis !== 'undefined' ? globalThis.__SU7_EMBEDDED__ : undefined;
 
 /**
  * Contour-only sculpture (v0.6).
@@ -178,16 +175,9 @@ function extractContourEdges(category, material, vertices, vertexNormals, uvs, t
 export async function loadSu7Surface(onProgress = () => {}) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  let gltf;
-  if (EMBEDDED?.gltf) {
-    onProgress(0.35);
-    gltf = await loader.parseAsync(JSON.stringify(EMBEDDED.gltf), '');
-    onProgress(1);
-  } else {
-    gltf = await loader.loadAsync(`${ASSET_ROOT}su7.gltf`, (event) => {
-      if (event.total) onProgress(Math.min(1, event.loaded / event.total));
-    });
-  }
+  const gltf = await loader.loadAsync(`${ASSET_ROOT}su7.gltf`, (event) => {
+    if (event.total) onProgress(Math.min(1, event.loaded / event.total));
+  });
   const root = gltf.scene;
   root.updateMatrixWorld(true);
   // Keep an untouched copy of the published PBR model (original materials,
@@ -319,9 +309,7 @@ function worldNormalsOrNull(buffer, hasNormals) {
 async function loadTexturePixels(file) {
   const image = new Image();
   image.decoding = 'async';
-  image.src = file === 'sm_car_img7.webp' && EMBEDDED?.wheelMap
-    ? EMBEDDED.wheelMap
-    : new URL(file, ASSET_ROOT).href;
+  image.src = new URL(file, ASSET_ROOT).href;
   await image.decode();
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;

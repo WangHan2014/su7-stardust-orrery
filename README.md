@@ -1,10 +1,10 @@
 # SU7 · 星尘环影 / STARDUST ORRERY
 
 **在线体验 · GitHub Pages：** [https://www.wanghan2.cn/su7-stardust-orrery/](https://www.wanghan2.cn/su7-stardust-orrery/)  
-**GitHub 仓库：** [WangHan2014/su7-stardust-orrery](https://github.com/WangHan2014/su7-stardust-orrery)  
-**在线离线单文件：** [SU7星尘环影.html](https://www.wanghan2.cn/su7-stardust-orrery/SU7%E6%98%9F%E5%B0%98%E7%8E%AF%E5%BD%B1.html)（右键另存后可完全离线双击运行）
+**GitHub 仓库：** [WangHan2014/su7-stardust-orrery](https://github.com/WangHan2014/su7-stardust-orrery)
 
-> **艺术版 v0.8 · 透明星云玻璃轮廓 / 白展厅双形态 / 原创 Generative 配乐 / 全屏**  
+> **艺术版 v0.9 · 透明星云玻璃轮廓 / 白展厅双形态 / 原创 Generative 配乐 / 全屏**  
+> **分发方式（v0.9）：** 单一离线 HTML 文件已被移除——它由内联内嵌数据组成，在部分下载/离线打开环境中无法可靠运行。现在统一通过 [在线 GitHub Pages](https://www.wanghan2.cn/su7-stardust-orrery/) 或下方本地 `pnpm dev/build` 使用完整多文件版本。  
 > 不铺满表面，也不再用黑色实心剪影填满内部：默认由 **5,470 个发光粒子**沿车身、灯组、轮组与饰件真实边缘排成轮廓光，车体内部像透明星云玻璃，极光与银河直接透出；切到「展台模型」，光幕从车心向外展开，星夜让位给白色展厅，公开 PBR 模型停在带刻度的旋转展台上。新增原创 Web Audio 环境配乐（支持静音）与全屏/退出全屏按钮。  
 > 粉丝自制技术艺术原型，非小米官方发布物、非量产车机软件。模型来源与许可见 [模型署名说明](public/models/su7/NOTICE.md)。
 
@@ -12,19 +12,22 @@
 
 ![SU7 展台模型 · 白色展厅与旋转展台 · 1920×1080](preview/showroom-1920x1080.png)
 
-## 直接打开：单文件互动 HTML
+## 在线体验与使用方式
 
-**推荐直接打开 [SU7星尘环影.html](SU7星尘环影.html)**（位于仓库根目录，约 **3.79 MiB**）。  
-这是一个完全自包含、可离线互动的 HTML：Three.js、全部 GLSL、界面、车模几何、原始 PBR 材质与九张贴图、原创生成式音乐代码均已内嵌，**不需要启动服务器、不需要联网、不需要安装依赖**。用新版 Chrome / Edge 双击打开即可拖拽环视、切换粒子/展台、自动旋转、静赏、重播、开启背景音乐与全屏。
+**推荐直接打开 [线上站点](https://www.wanghan2.cn/su7-stardust-orrery/)**，使用新版 Chrome / Edge 即可拖拽环视、切换粒子/展台、自动旋转、静赏、重播、开启背景音乐与全屏。线上版本由 Vite 多文件生产构建部署，提供独立 JS、CSS、模型与贴图资源；它不再附带或提供任何单文件 HTML 下载。
 
 > **音乐说明：** 浏览器禁止页面在无交互时擅自出声，所以首次打开时按钮显示「开启音乐」。点一下该按钮，或在页面任意处点击/拖拽/按键，原创配乐便会从 0 淡入；播放后按钮变为「静音」，点按或按 `N` 可随时静音/恢复。完全无声源文件，不占额外体积。
 
-本机实时预览也已同步：**<http://127.0.0.1:4177/>**（需要本机预览进程仍在运行）。
+本机实时预览：**<http://127.0.0.1:4177/>**（需要本地先运行 `pnpm preview`）。
 
-## v0.8 这一版改了什么
+## v0.9 这一版改了什么
+
+- **移除单一离线 HTML 分发。** 根据反馈，下载后的单文件在部分环境中不能正常工作，因此 v0.9 已从仓库、构建脚本和 Pages 部署中彻底移除 `SU7星尘环影.html`、`tools/build-standalone.mjs` 与 `pnpm build:standalone`。线上站点只发布标准 Vite `dist/` 多文件产物；本地运行只使用 `pnpm dev` / `pnpm build` / `pnpm preview`。应用本体、5,470 点轮廓、三主题、展台、光幕、音乐与全屏功能不变。
+
+## v0.8 及此前加入的体验
 
 - **工具栏新增「全屏 / 退出全屏」按钮（`F`）。** 按钮位于「归位」与「音乐」之间；点击或按 `F` 调用浏览器标准 Fullscreen API，进入后图标从四角向外变为四角向内，文字变「退出全屏」，`aria-pressed=true`；再次点击、按 `F` 或浏览器 `Esc` 退出都会由 `fullscreenchange` 同步回「全屏」。已在实际可见、获得焦点的 Chrome 窗口用真实鼠标点击与 `F` 键验证进入和退出；全屏状态下 HUD、拖拽与音乐均继续工作。
-- **页面新增原创生成式背景音乐，可一键静音（`N`）。** 新增 [AmbientSoundtrack.js](src/audio/AmbientSoundtrack.js)：纯 Web Audio API 合成，无任何音频文件、外部素材或第三方录音，不增加单文件体积，也不改变单文件离线属性。音乐由四段缓慢流动的暖色 Pad 和弦（D 小调夜色 / F 大调展厅两种情绪）、玻璃钟琴音的 32 步星芒旋律、极轻的厅堂空气与自生成 3.1 秒卷积混响构成，经动态压缩器后以约 -28.6 dBFS RMS / 0.09 峰值输出；星夜主题为 D 小调色彩，切到展台模型时自动转向 F 大调更明亮的旋律，画面换幕时配乐也换气。
+- **页面新增原创生成式背景音乐，可一键静音（`N`）。** 新增 [AmbientSoundtrack.js](src/audio/AmbientSoundtrack.js)：纯 Web Audio API 合成，无任何音频文件、外部素材或第三方录音，不增加音频资源体积，也不影响静态网站部署。音乐由四段缓慢流动的暖色 Pad 和弦（D 小调夜色 / F 大调展厅两种情绪）、玻璃钟琴音的 32 步星芒旋律、极轻的厅堂空气与自生成 3.1 秒卷积混响构成，经动态压缩器后以约 -28.6 dBFS RMS / 0.09 峰值输出；星夜主题为 D 小调色彩，切到展台模型时自动转向 F 大调更明亮的旋律，画面换幕时配乐也换气。
 - **音乐按钮的完整状态机。** 初始 `pending`：按钮显示音符图标与「开启音乐」；点击按钮，或在页面任意真实点击/拖拽/按键都会在用户手势中创建/恢复 `AudioContext`（不触发浏览器自动播放报错），配乐约 2.8 秒淡入，按钮变声波图标与「静音」；点击「静音」或按 `N`，主总线约 0.28 秒淡出并读数归零，按钮变静音图标与「开启音乐」；再点或再按 `N` 淡回原音乐位置。切到后台标签自动挂起 `AudioContext`，返回后恢复。音频 API 不可用时按钮自动隐藏，不影响视觉体验。
 - **去掉车模内部的黑色实心剪影，改为「透明星云玻璃」。** 轮廓采样与 5,470 点数完全不动，只重做轮廓内部的光学处理：原先剪影遮罩会把内部全部背景压到接近黑色，现在把两类背景拆开处理——高对比的银河/远星/地台点光在轮廓内部只保留约 **8%** 的强度（`CONTOUR_STAR_OCCLUSION = 0.92`），而平滑的极光、星云与夜空只轻蒙一层约 **8%** 的透明暗纱（`CONTOUR_BACKGROUND_VEIL = 0.08`）。于是车体内部不再是黑块，而是能透出星云色彩、又不会让密集星点淹没轮廓线的透明星云玻璃/光铸线稿。开场结束后即自然呈现，倒影与展台不受影响。
 - **粒子车从「铺满表面」进化为「只描轮廓」。** 车体粒子从 32,000 降至 **5,470**，减少约 **82.9%**；原有的三角面面积随机采样整套移除。现在每个光点都落在提取出的特征边上：车漆外板/肩线、车窗一圈、门缝与饰件边、轮胎轮辋与辐条轮廓、前灯细长光带、尾灯贯穿光环、标识与牌照边缘。线内不填光，背景星夜从轮廓内部透出，形成悬浮在星河上的发光线稿，远看仍一眼是 SU7，近看每一粒都是离散星尘。
@@ -35,7 +38,6 @@
 - **白色 / 灰色展厅。** 展台模式替换整套背景：暖白灰泥墙面、对称拱门壁龛与石质门套、柔和顶棚灯槽、底部浅灰抛光混凝土地面；程序化光照与细微颗粒，不依赖任何外部 HDRI 或图片。界面从暗色星夜的金白展签切换为白墙上的炭黑水墨式展签，右上显示「展台模式 · 白色展厅 · 旋转展台」与素材署名。
 - **车真正停在旋转台上。** 展台是一张直径约 3 单位的圆盘：暖灰漆面台顶、深石墨拉丝金属包边、香槟铜双细环、72 条长短相间的径向刻度、深色下层基座，以及车体接触阴影和展台落地软影。**拖拽、键盘方向键与自动旋转会同步转动车和刻度盘**，刻度随视角移动，明确传达「转台载着车」而不是车在静态背景前自转。
 - **双向动画过渡。** 点击「展台模型 / 粒子效果」或按 `M`，约 **1.35 秒**的「光幕虹膜」从车中心向外展开：中心先亮起白色展厅，带暖金边缘的柔和光界向四周扩散，星夜退到画面边缘直至完全换场；切回时同一光幕从四周向中心收拢，星尘从边缘归来。过渡期间 HUD 优雅淡出，落位后按新模式淡入，避免半明半暗中文字失去对比度；中途再次切换会平滑反向。
-- **单文件再次完整打包。** 新展厅着色器、展台几何、完整原始 glTF 材质与九张贴图仍全部内嵌；外部 script/link 引用为 **0**。
 
 ![粒子效果 → 展台模型：光幕过渡实拍](preview/mode-transition.jpg)
 
@@ -69,15 +71,14 @@ pnpm dev
 # http://127.0.0.1:5177/
 ```
 
-生产构建、本机预览与单文件：
+生产构建与本机预览：
 
 ```powershell
 pnpm build
 pnpm preview            # http://127.0.0.1:4177/
-pnpm build:standalone   # 重新生成工程上一级的 SU7星尘环影.html
 ```
 
-单文件 HTML 可独立分发。工程内 `dist/` 是多文件生产构建，需经 HTTP 服务访问，不能直接双击其中的 `index.html`。
+`dist/` 是标准多文件生产构建，需经 HTTP 服务或 GitHub Pages 访问；项目不再生成、不发布单文件 HTML。
 
 ### GitHub Pages 自动部署
 
@@ -85,8 +86,7 @@ pnpm build:standalone   # 重新生成工程上一级的 SU7星尘环影.html
 
 1. 用 Node 22 + pnpm 9 执行 `pnpm install --frozen-lockfile`；
 2. 执行 `pnpm build`，生成适配项目子路径的 `dist/`（Vite `base: './'`）；
-3. 将根目录的离线单文件 `SU7星尘环影.html` 复制进站点，作为可下载的完全离线版；
-4. 通过官方 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 发布静态产物。
+3. 通过官方 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 发布纯静态多文件产物。
 
 - **在线体验：** <https://www.wanghan2.cn/su7-stardust-orrery/>
 - **GitHub Pages 默认域名：** <https://wanghan2014.github.io/su7-stardust-orrery/>（会跳转到该账号已配置的自定义域名）
@@ -160,6 +160,7 @@ pnpm build:standalone   # 重新生成工程上一级的 SU7星尘环影.html
 
 ```text
 su7-particle-orbit/
+├─ .github/workflows/deploy.yml     # GitHub Pages：Node 22 + pnpm 安装、构建 dist 并发布
 ├─ index.html                       # 展签式语义界面：粒子效果 / 展台模型双形态，无密度选择
 ├─ src/
 │  ├─ main.js                       # 循环、镜头阻尼、拖拽、键盘、主题、HUD、双形态、全屏与音乐按钮
@@ -180,7 +181,6 @@ su7-particle-orbit/
 ├─ public/models/su7/               # 公开 CC BY 4.0 glTF + Meshopt + WebP + NOTICE
 ├─ tools/
 │  ├─ browser-qa.mjs                # 真实 Chrome/CDP：截图、模式过场、拖拽、按钮、键盘
-│  ├─ build-standalone.mjs          # 内联 JS/CSS 与完整 glTF/贴图，生成离线单文件 HTML
 │  ├─ make_contact_sheet.py         # 审片拼图
 │  ├─ analyze-contours.mjs          # 外饰网格拓扑：边界边、折痕角度与各部件长度统计
 │  ├─ inspect-model.mjs / analyze_showroom_bundle.py / summarize_sketchfab.py
@@ -193,12 +193,12 @@ su7-particle-orbit/
 
 ## 最终验证结果
 
-环境：Windows，Chrome **158.0.8127.108**，`--use-angle=d3d11`，WebGL2 报告 `ANGLE (NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)`；半浮点 HDR 生效。视觉/交互回归使用 headless 模式直接以 `file://` 打开仓库根目录的离线单文件 [SU7星尘环影.html](SU7星尘环影.html)；**全屏 API 需要真实可见且获得焦点的窗口**，因此全屏进入/退出另行在自动化的可见（headed）Chrome 158 窗口中以真实鼠标点击和 `F` 键验证（`--mute-audio` 仅用于自动测试，避免外放）。
+环境：Windows，Chrome **158.0.8127.108**，`--use-angle=d3d11`，WebGL2 报告 `ANGLE (NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)`；半浮点 HDR 生效。视觉与交互回归针对同一 v0.8/v0.9 应用代码（v0.9仅移除单文件分发），在真实 headless Chrome 中完成；[线上 GitHub Pages](https://www.wanghan2.cn/su7-stardust-orrery/) 也以真实 Chrome 独立打开回归过粒子与展台两种形态。**全屏 API 需要真实可见且获得焦点的窗口**，因此全屏/音乐按钮及键盘验证另行在可见（headed）Chrome 158 窗口中以真实鼠标点击和 `F` / `N` 键完成（`--mute-audio` 仅用于自动测试，避免外放）。
 
 | 验证项 | 结果 |
 |---|---|
-| 构建 | `vite build` 成功；JS 约 700 KB（gzip 185 KB），CSS 约 24 KB（gzip 6 KB）；单文件 HTML 约 **3.79 MiB**（3,971,467 bytes），外部 script/link 引用 **0**，无 `<audio>`/音频文件 |
-| 离线启动与轮廓计数 | 以 `file://` 直接打开仓库根目录的 [SU7星尘环影.html](SU7星尘环影.html) 成功；`display:"particles"`、`density:"standard"`、`particleCount:5470`；控制台 `(clean)`、无异常、无网络失败 |
+| 构建 | `vite build` 成功；标准多文件产物 JS 约 700 KB（gzip 185 KB），CSS 约 24 KB（gzip 6 KB）；无 `<audio>`/音频文件；`pnpm build:standalone`、`tools/build-standalone.mjs` 与单文件 HTML 均已移除 |
+| 线上启动与轮廓计数 | 真实 Chrome 以 `https://www.wanghan2.cn/su7-stardust-orrery/` 打开线上站点成功；`display:"particles"`、`density:"standard"`、`particleCount:5470`，展台切换正常；控制台 `(clean)`、无异常、无网络失败；线上两形态均读数 **144 Hz** |
 | 单一轮廓预算 | DOM 中 `[data-density]` 数量为 **0**；状态固定 `standard` 5,470 粒子（较 v0.5 的 32,000 减少 82.9%）；八类精确分布 2000/430/1100/1000/280/420/160/80；所有点均来自轮廓边采样，面积填充采样代码已移除 |
 | 粒子整景 | 1920×1080 下三主题、五张静帧、六方位全部成功，各截图读数 **144 Hz**；[轮廓主视觉](preview/hero-1920x1080.png)、[三主题](preview/color-chapters.jpg) 与 [六方位](preview/orbit-six-views.jpg) 已刷新 |
 | 展台整景 | 1920×1080 下 `showroom-hero / side / rear34 / pure` 四张全部成功，读数 142–144 Hz；白灰展厅、拱门、旋转台刻度与接触阴影正常；无异常 |
@@ -222,13 +222,13 @@ su7-particle-orbit/
 4. **展台模式不应用星夜三主题，也没有星夜的地面镜像倒影。** 它展示原始青色车漆与棚拍光感；主题切换只在粒子效果内有效，这一限制已在界面上通过隐藏主题索引与键盘忽略体现。
 5. **默认粒子仍是风格化轮廓艺术。** 不追求照片级 95%；轮廓边由网格边界/折痕阈值决定，车漆大面只留边线、内部透明透出极光星云，玻璃和灯组也只留轮廓/光线；这是主动的线稿选择，不是漏采样，也不是实体玻璃模拟。内部仍会隐约透出被柔化的背景星点（约8%强度），这是透明质感的一部分。可见范围水平 360°、有限俯仰（约 -2°～+23.5°），为避免露出未采样底盘不支持翻到车底。
 6. **桌面独显 ≠ 车机落地。** 展台模式成本主要来自完整 PBR 模型与棚拍环境；粒子模式的 GPU 压力主要来自全屏 fbm、Bloom 与多重环境图层，车体轮廓粒子已从32,000大幅降至5,470，但仍有其他图层开销。车机 SoC 需另做配置降档、热稳定与功耗实测。本版未做目标车机实测。
-7. **离线 HTML 不依赖外部字体/图片/音频文件。** 所有视觉均为内嵌着色器、模型几何与公开贴图；配乐全部由内嵌 Web Audio 实时合成，无第三方录音或采样。原模型署名与修改说明保留在 [NOTICE](public/models/su7/NOTICE.md) 与单文件 HTML 注释中。公开或商业发布前仍需完成品牌/外观/素材授权审查。
+7. **静态站点不依赖外部字体/图片/音频文件。** 所有视觉均为项目内着色器、模型几何与公开贴图；配乐全部由浏览器 Web Audio 实时合成，无第三方录音或采样。原模型署名与修改说明保留在 [NOTICE](public/models/su7/NOTICE.md)。公开或商业发布前仍需完成品牌/外观/素材授权审查。单一离线 HTML 下载在 v0.9 已移除；请使用线上站点或本地构建。
 8. **背景音乐遵守浏览器自动播放策略。** 页面不会在用户首次交互前擅自出声，初始按钮为「开启音乐」；点击该按钮、在画布上拖拽/点击或按任意普通键后才会淡入。之后可用按钮或 `N` 静音/恢复；没有音量滑杆，静音后主总线渐隐至 0，但调度器继续运行以便恢复时保持曲目位置。音乐为持续生成的氛围环境音（Pad、玻璃键音、空气底噪与卷积混响），不是带鼓点的完整歌曲；音量已固定为桌面背景级，听感依系统音量与扬声器而异。
 9. **全屏依赖浏览器 Fullscreen API 与真实用户手势。** 独立打开的 Chrome / Edge、真实点击或 `F` 键已验证。若页面被嵌在未授予 `allow="fullscreen"` 的 iframe/应用预览里，浏览器可能拒绝请求；此时画面与按钮保持可用，不会进入伪全屏。自动化 headless 浏览器不授予全屏焦点，因此进入/退出测试在可见 headed Chrome 窗口完成。
 
 ## 前序交付与迭代记录
 
-- [SU7 粒子环视可行性与「95%还原度」调研报告](feasibility-report.zh-CN.md)：路线判断、模型许可与年款边界，以及 v0.1→v0.8 的迭代验证。
+- [SU7 粒子环视可行性与「95%还原度」调研报告](feasibility-report.zh-CN.md)：路线判断、模型许可与年款边界，以及 v0.1→v0.9 的迭代验证。
 - [zwxll 粒子项目源码解析](../zwxll/analysis.zh-CN.md)：本展项的美术语言技术参照。
 
 ---

@@ -38,9 +38,6 @@ jobs:
       - name: Build production site
         run: pnpm build
 
-      - name: Add single-file offline edition to site
-        run: cp "SU7星尘环影.html" dist/
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
